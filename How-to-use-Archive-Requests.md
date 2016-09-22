@@ -25,3 +25,65 @@ Upon startup, Durandal is configured to listen to a set of BOSSWAVE namespaces. 
 | InheritMetadata | no | `bool` | This field is true by default. If true, then the metadata associated with the stream produced by the Archive Request is inherited from each of the prefix URIs of the archive URI. For example, if the archive URI is `/a/b/c`, then metadata will be inherited from `/a/!meta/+`, `/a/b/!meta/+` and `/a/b/c/!meta/+`. If false, then the stream will have no metadata associated with it |
 
 ## How to attach/remove Archive Requests
+
+First, install `savepoint`:
+
+```bash
+$ go get -u github.com/gtfierro/savepoint
+$ savepoint
+NAME:
+   savepoint - Utility for managing Archive Requests
+
+USAGE:
+   savepoint [global options] command [command options] [arguments...]
+   
+VERSION:
+   0.0.6
+   
+COMMANDS:
+     archive  Request that a given URI be archived
+     addc     Load archive requests from config file
+     rmc      Remove archive requests identified by config file
+     remove   Request that a URI stop being archived (does not delete data)
+     scan     Scan for archive requests
+     help, h  Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --help, -h     show help
+   --version, -v  print the version
+```
+
+The easiest way to use `savepoint` is to write an `archive.yml` file that contains a high-level description of an Archive Request and can be interpreted by `savepoint` to perform the actual management using the `addc` and `rmc` commands.
+
+Here is an example `archive.yml` file that contains all of the relevant components. This archive file is for a hypothetical service that publishes data for several sensors on URIs like `scratch.ns/service/s.sensor/<sensorname>/i.board/signal/reading`; we want to extract the "Temperature" and "Occupancy" fields from the published messages for all sensors.
+
+```yaml
+# For long URIs, it can be helpful to factor out a long shared prefix to make the rest of the file more readable.
+# When interpreted, "Prefix" will be prepended to all URIs mentioned in the file
+Prefix: scratch.ns/service
+Archive:
+   - AttachURI: s.sensor
+     ArchiveURI: s.sensor/+/i.board/signal/reading
+     Value: temperature
+     Name: temperature
+     PO: 2.0.0.0
+     InheritMetadata: true
+   - AttachURI: s.sensor
+     ArchiveURI: s.sensor/+/i.board/signal/reading
+     Value: occupancy
+     Name: occupancy
+     PO: 2.0.0.0
+     InheritMetadata: true
+```
+
+Saving this as `sensor_archive.yml`, we can attach the Archive Requests using 
+
+```
+$ savepoint addc -c sensor_archive.yml
+```
+
+and then verify that it was attached by
+
+```
+$ savepoint scan -u scratch.ns/service/*
+```
