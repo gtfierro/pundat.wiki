@@ -1,0 +1,1 @@
+Durandal is a fork of the Giles archiver intended for use with [BOSSWAVE](https://github.com/immesys/bw2)
