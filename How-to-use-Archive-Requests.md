@@ -86,4 +86,25 @@ and then verify that it was attached by
 
 ```
 $ savepoint scan -u scratch.ns/service/*
+RETRIEVING from scratch.ns/service/*/!meta/giles
+---------------
+PublishedBy: dgKG0DKVUw40PmpY2UqpBDFWdvKD5-KNyXQun2jQkNs=
+Archiving: scratch.ns/service/s.sensor/+/i.board/signal/reading
+Name: temperature
+Extracting PO: 2.0.0.0
+Autogenerating UUIDs
+Value Expr: temperature
+Using server timestamps
+Metadata:
+Inheriting metadata from URI prefixes
+---------------
+PublishedBy: dgKG0DKVUw40PmpY2UqpBDFWdvKD5-KNyXQun2jQkNs=
+Archiving: scratch.ns/service/s.sensor/+/i.board/signal/reading
+Name: occupancy
+Extracting PO: 2.0.0.0
+Autogenerating UUIDs
+Value Expr: occupancy
+Using server timestamps
+Metadata:
+Inheriting metadata from URI prefixes
 ```
