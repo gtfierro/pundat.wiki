@@ -61,10 +61,11 @@ Here is an example `archive.yml` file that contains all of the relevant componen
 # For long URIs, it can be helpful to factor out a long shared prefix to make the rest of the file more readable.
 # When interpreted, "Prefix" will be prepended to all URIs mentioned in the file
 Prefix: scratch.ns/service
+# list of Archive Requests to be attached
 Archive:
-   - AttachURI: s.sensor
-     ArchiveURI: s.sensor/+/i.board/signal/reading
-     Value: temperature
+   - AttachURI: s.sensor # where to place the AR message
+     ArchiveURI: s.sensor/+/i.board/signal/reading # the actual URI argument to the AR
+     Value: temperature # here and below are all AR fields
      Name: temperature
      PO: 2.0.0.0
      InheritMetadata: true
@@ -108,3 +109,7 @@ Using server timestamps
 Metadata:
 Inheriting metadata from URI prefixes
 ```
+
+To remove requests, use `rmc` instead of `addc` when specifying the archive YAML file, or just use the `remove` command on a URI to remove all ARs on that URI.
+
+**NOTE: currently Durandal only respects removal of ARs on restart**
