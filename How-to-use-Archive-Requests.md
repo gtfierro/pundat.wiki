@@ -113,3 +113,86 @@ Inheriting metadata from URI prefixes
 To remove requests, use `rmc` instead of `addc` when specifying the archive YAML file, or just use the `remove` command on a URI to remove all ARs on that URI.
 
 **NOTE: currently Durandal only respects removal of ARs on restart**
+
+### More Advanced Example: Anemometer
+
+Some anemometer data is published on URIs  like:
+
+```
+ucberkeley/anemometer/data/+/+/s.anemometer/+/i.anemometerdata/signal/feed
+```
+
+where each message follows the following structure with PO 2.0.11.1:
+
+```go
+type OutputData struct {
+	// The time, in nanoseconds since the epoch, that this set of measurements was taken
+	Timestamp int64 `msgpack:"time"`
+	// The symbol name of the sensor (like a variable name, no spaces etc)
+	Sensor string `msgpack:"sensor"`
+	// The name of the vendor (you) that wrote the data processing algorithm, also variable characters only
+	// This gets set to the value passed to RunDPA automatically
+	Vendor string `msgpack:"vendor"`
+	// The symbol name of the algorithm, including version, parameters. also variable characters only
+	// This gets set to the value passed to RunDPA automatically
+	Algorithm string `msgpack:"algorithm"`
+	// The set of time of flights in this output data set
+	Tofs []TOFMeasure `msgpack:"tofs"`
+	// The set of velocities in this output data set
+	Velocities []VelocityMeasure `msgpack:"velocities"`
+	// Any extra string messages (like X is malfunctioning), these are displayed in the log on the UI
+	Extradata []string `msgpack:"extradata"`	
+        //Uncorrectable link errors
+        Uncorrectable int `msgpack:"uncorrectable"`
+        //Correctable link errors
+	Correctable   int `msgpack:"correctable"`
+        //Total datagrams
+	Total         int `msgpack:"total"`
+}
+
+// TOFMeasure is a single time of flight measurement. The time of the measurement
+// is inherited from the OutputData that contains it
+type TOFMeasure struct {
+	// SRC is the index [0,4) of the ASIC that emitted the chirp
+	Src int `msgpack:"src"`
+	// DST is the index [0,4) of the ASIC that the TOF was read from
+	Dst int `msgpack:"dst"`
+	// Val is the time of flight, in microseconds
+	Val float64 `msgpack:"val"`
+}
+
+type VelocityMeasure struct {
+	//Velocity in m/s
+	X float64 `msgpack:"x"`
+	Y float64 `msgpack:"y"`
+	//Z is the vertical dimension
+	Z float64 `msgpack:"z"`
+}
+```
+
+We want the archiver to track the velocity measurements; we need 3 Archive Requests to do this: one each for X, Y and Z values.
+
+Our `archive.yml` file is as follows:
+
+```yaml
+Prefix: ucberkeley/anemometer
+Archive:
+    - AttachURI: data
+      ArchiveURI: data/+/+/s.anemometer/+/i.anemometerdata/signal/feed
+      Value: velocities[:].x
+      Name: velocityX
+      PO: 2.0.11.1
+      InheritMetadata: true
+    - AttachURI: data
+      ArchiveURI: data/+/+/s.anemometer/+/i.anemometerdata/signal/feed
+      Value: velocities[:].x
+      Name: velocityY
+      PO: 2.0.11.1
+      InheritMetadata: true
+    - AttachURI: data
+      ArchiveURI: data/+/+/s.anemometer/+/i.anemometerdata/signal/feed
+      Value: velocities[:].z
+      Name: velocityZ
+      PO: 2.0.11.1
+      InheritMetadata: true
+```
