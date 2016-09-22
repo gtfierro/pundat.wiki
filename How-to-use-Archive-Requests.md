@@ -9,10 +9,9 @@ This is essentially the same as a sMAP stream. The difference is in how streams 
 
 In BOSSWAVE, drivers simply push their data into the overlay network where anyone with permission can listen to the data. In order to archive data in BOSSWAVE, instead of explicitly instructing a driver to push data to a particular archiver (which would require prior knowledge of an archiver), we instead tell the archiver to listen to URIs on which drivers or services publish data.
 
-Upon startup, Durandal is configured to listen to a set of BOSSWAVE namespaces. On each of these namespaces, Durandal listens for published messages on the `!meta/giles` key (using the subscription `<namespace/*/!meta/giles`). These messages, which take the form of **AR**s or **Archive Requests** (described below) are by convention *persisted* on URIs.
+Upon startup, Durandal is configured to listen to a set of BOSSWAVE namespaces. On each of these namespaces, Durandal listens for published messages on the `!meta/giles` key (using the subscription `<namespace/*/!meta/giles`). These messages, which take the form of **AR**s or **Archive Requests** (described below) are by convention *persisted* on URIs. ARs are added/removed/inspected using the [`savepoint`](https://github.com/gtfierro/savepoint) tool
 
 ## What's In an **Archive Request**
-
 
 | Field Name | Required? | Data Type | Role |
 |------------|-----------|-----------|------|
