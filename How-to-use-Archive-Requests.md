@@ -142,11 +142,11 @@ type OutputData struct {
 	Velocities []VelocityMeasure `msgpack:"velocities"`
 	// Any extra string messages (like X is malfunctioning), these are displayed in the log on the UI
 	Extradata []string `msgpack:"extradata"`	
-        //Uncorrectable link errors
-        Uncorrectable int `msgpack:"uncorrectable"`
-        //Correctable link errors
+	//Uncorrectable link errors
+	Uncorrectable int `msgpack:"uncorrectable"`
+	//Correctable link errors
 	Correctable   int `msgpack:"correctable"`
-        //Total datagrams
+	//Total datagrams
 	Total         int `msgpack:"total"`
 }
 
