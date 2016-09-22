@@ -2,6 +2,8 @@ Durandal is a fork of the Giles archiver intended for use with [BOSSWAVE](https:
 
 ## Archiving Data
 
-Durandal is a *subscription-based* archiver, rather than the usual push-based models used by Giles and sMAP. Durandal subscribes to URIs on which data is published through the use of *Archive Requests*
+Durandal is a *subscription-based* archiver, rather than the usual push-based models used by Giles and sMAP. Durandal subscribes to URIs on which data is published through the use of **Archive Requests**. Archive Requests are special messages that contain instructions on *which* URIs to archive and *how* to archive them (how to interpret their data structs, where metadata comes from, etc). Currently, the most convenient way to work with Archive Requests is through the [`savepoint`](https://github.com/gtfierro/savepoint) tool.
+
+[[How to use Archive Requests]]
 
 ## Accessing Data
