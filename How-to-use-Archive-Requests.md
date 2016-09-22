@@ -185,7 +185,7 @@ Archive:
       InheritMetadata: true
     - AttachURI: data
       ArchiveURI: data/+/+/s.anemometer/+/i.anemometerdata/signal/feed
-      Value: velocities[:].x
+      Value: velocities[:].y
       Name: velocityY
       PO: 2.0.11.1
       InheritMetadata: true
