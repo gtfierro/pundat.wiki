@@ -22,3 +22,5 @@ The API and language allow for:
 * querying statistical summaries of data (via BtrDB)
 * querying metadata
 * finding timeseries streams using metadata
+
+[[How to run queries]]
