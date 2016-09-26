@@ -181,6 +181,16 @@ For a sample source, here's the same data point with 4 different units of time. 
 archiver does not add additional time resolution, so if our source published in milliseconds, querying for data as micro- or nanoseconds would not return
 more detailed information. The sample source here reported in nanoseconds.
 
-
-
 ## Where Clause
+
+The `where-clause` describes how to filter the result set. There are several operators you can use:
+Tag values should be quoted strings, and tag names should not be quoted. Statements can be grouped using parenthesis.
+
+| Operator | Description | Usage | Example |
+|:--------:| ----------- | ----- | ------  |
+|  `=`     | Compare tag values.  | `tagname = "tagval"` | `Metadata/Location/Building = "Soda Hall"` |
+|  `like`  | String matching. Use Perl-style regex | `tagname like "pattern"` | `Metadata/Instrument/Manufacturer like "Dent.*"` |
+| `has`    | Filters streams that have the provided tag | `has tagname` | `has Metadata/System` |
+| `and`    | Logical AND of two queries (on either side) | `where-clause and where-clause` | `has Metadata/System and Properties/UnitofTime = "s"` |
+| `or`     | Logical OR of two queries | | |
+| `not`    | Inverts a where clause | `not where-clause` | `not Properties/UnitofMeasure = "volts"` |
