@@ -15,8 +15,26 @@ taglist : tag
 distinct: DISTINCT tag
 ```
 
-`tag`s are simply the names of the keys, e.g. "UnitofTime", "UnitofMeasure", "UUID", "Location", etc. Note that here, we no longer maintain the distinction between "Metadata" and "Properties" like was seen in sMAP. Removing this distinction makes it easier to reason about how your key-value pairs will be represented by the archiver.
+`tag`s are simply the names of the keys, e.g. "UnitofTime", "UnitofMeasure", "UUID", "Location", etc. Note that here, we no longer maintain the distinction between "Metadata" and "Properties" like was seen in sMAP. 
 
-### Where Clause
+Removing this distinction makes it easier to reason about how your key-value pairs will be represented by the archiver. For example, if a stream inherits metadata from a URI `a/b/c/!meta/keyname`, that metadata will be made available under the name `keyname` rather than `Metadata/keyname`.
+
+#### Examples
+
+Retrieving the list of all UUIDs:
+
+```
+select distinct uuid;
+```
+
+Retrieving the rooms and UUIDs of temperature sensors in Soda Hall:
+
+```
+select Room, uuid where Building="Soda Hall" and SensorType="Temperature"
+```
 
 ## Data Queries
+
+
+
+## Where Clause
