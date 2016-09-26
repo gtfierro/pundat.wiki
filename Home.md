@@ -11,3 +11,14 @@ Currently, the most convenient way to work with Archive Requests is through the 
 [[How to use Archive Requests]]
 
 ## Accessing Data
+
+There are two ways to interact with the archiver:
+
+* [[SQL-like query language|Query Language]]
+* API requests (supported by archiver library, not yet by BOSSWAVE interface)
+
+The API and language allow for:
+* querying raw timeseries data
+* querying statistical summaries of data (via BtrDB)
+* querying metadata
+* finding timeseries streams using metadata
