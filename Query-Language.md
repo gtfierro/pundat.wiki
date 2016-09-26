@@ -43,8 +43,28 @@ The query language supports the three types of data queries available in BtrDB:
 
 ### Raw Data Access
 
+Raw data queries will return the exact contents of the reported timeseries streams that match the provided WHERE clause. The returned data takes the form of a list of messages containing a UUID and a list of `<time, value>` pairs, where `time` is a uint64 in the requested units of time and `value` is a float64.
+
 ```
 query : SELECT DATA <target> <datalimit?> <streamlimit?> <time-conversion?> WHERE <where-clause>
+target : IN ( start-time, end-time )
+       | BEFORE start-time
+       | AFTER start-time
+datalimit : LIMIT number
+streamlimit: STREAMLIMIT number
+time-conversion : AS timeunit
+```
+
+### Statistical Summaries
+
+Statistical queries return the list of summaries for each of the streams matching the provided WHERE clause. The returned data takes the form of a list of messages containing a UUID and a list of `<time, count, min, mean, max>` pairs; `time` is a uint64 timestamp in the requested units of time respecting the start of the window, and the rest are all float64 values containing the number of points in the window as well as the minimum, mean and maximum values.
+
+```
+query : SELECT <stats-query> DATA <target> <datalimit?> <streamlimit?> <time-conversion?> WHERE <where-clause>
+stats-query : STATISTICAL (<pointwidth>)
+            | WINDOW (<width>)
+pointwidth : number
+width: duration
 target : IN ( start-time, end-time )
        | BEFORE start-time
        | AFTER start-time
@@ -137,5 +157,7 @@ can specify others (ns, us, ms, s) as per the Unix-compatible notation in the Ti
 For a sample source, here's the same data point with 4 different units of time. Obviously the resolution is only as good as the underlying source. The
 archiver does not add additional time resolution, so if our source published in milliseconds, querying for data as micro- or nanoseconds would not return
 more detailed information. The sample source here reported in nanoseconds.
+
+
 
 ## Where Clause
