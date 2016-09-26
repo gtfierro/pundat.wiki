@@ -59,6 +59,10 @@ time-conversion : AS timeunit
 
 Statistical queries return the list of summaries for each of the streams matching the provided WHERE clause. The returned data takes the form of a list of messages containing a UUID and a list of `<time, count, min, mean, max>` pairs; `time` is a uint64 timestamp in the requested units of time respecting the start of the window, and the rest are all float64 values containing the number of points in the window as well as the minimum, mean and maximum values.
 
+`pointwidth` is the length of the time intervals to summarize. These intervals have width `1 << pointwidth` nanoseconds. The `pointwidth` parameter should be an integer in the range [0, 62]
+
+`width` is the width of a window given as a time expression `number``units`, where `number` is any integer and `units` is any entry from the "Time references" table below, e.g. "5min", "3day", "100ms"
+
 ```
 query : SELECT <stats-query> DATA <target> <datalimit?> <streamlimit?> <time-conversion?> WHERE <where-clause>
 stats-query : STATISTICAL (<pointwidth>)
@@ -72,6 +76,25 @@ datalimit : LIMIT number
 streamlimit: STREAMLIMIT number
 time-conversion : AS timeunit
 ```
+
+### Changed Range Query
+
+```
+query : SELECT CHANGED(<gen1>, <gen2>) DATA <target> <datalimit?> <streamlimit?> <time-conversion?> WHERE <where-clause>
+gen1 : number
+gen2 : number
+target : IN ( start-time, end-time )
+       | BEFORE start-time
+       | AFTER start-time
+datalimit : LIMIT number
+streamlimit: STREAMLIMIT number
+time-conversion : AS timeunit
+```
+
+`gen{1,2}` are the generations of data as reported by BtrDB; these generations are returned with all data queries. To find the ranges of data that changed between generation X and generation Y (where X < Y), the arguments to "CHANGED" are CHANGED(X,Y)
+
+
+### Parameters 
 
 #### `{start,end}-time`
 
