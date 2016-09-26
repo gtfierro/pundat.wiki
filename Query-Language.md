@@ -15,6 +15,21 @@ taglist : tag
 distinct: DISTINCT tag
 ```
 
+Returns
+
+```go
+// PID 2.0.8.2
+type QueryMetadataResult struct {
+	Nonce uint32
+	Data  []KeyValueMetadata
+}
+type KeyValueMetadata struct {
+	UUID     string
+	Path     string
+	Metadata map[string]interface{}
+}
+```
+
 `tag`s are simply the names of the keys, e.g. "UnitofTime", "UnitofMeasure", "UUID", "Location", etc. Note that here, we no longer maintain the distinction between "Metadata" and "Properties" like was seen in sMAP. 
 
 Removing this distinction makes it easier to reason about how your key-value pairs will be represented by the archiver. For example, if a stream inherits metadata from a URI `a/b/c/!meta/keyname`, that metadata will be made available under the name `keyname` rather than `Metadata/keyname`.
@@ -55,6 +70,24 @@ streamlimit: STREAMLIMIT number
 time-conversion : AS timeunit
 ```
 
+Returns
+
+```go
+// PID 2.0.8.4
+type QueryTimeseriesResult struct {
+	Nonce uint32
+	Data  []Timeseries
+	Stats []Statistics
+}
+type Timeseries struct {
+	UUID       string
+	Path       string
+	Generation uint64
+	Times      []uint64
+	Values     []float64
+}
+```
+
 ### Statistical Summaries
 
 Statistical queries return the list of summaries for each of the streams matching the provided WHERE clause. The returned data takes the form of a list of messages containing a UUID and a list of `<time, count, min, mean, max>` pairs; `time` is a uint64 timestamp in the requested units of time respecting the start of the window, and the rest are all float64 values containing the number of points in the window as well as the minimum, mean and maximum values.
@@ -77,6 +110,26 @@ streamlimit: STREAMLIMIT number
 time-conversion : AS timeunit
 ```
 
+Returns
+
+```go
+// PID 2.0.8.4
+type QueryTimeseriesResult struct {
+	Nonce uint32
+	Data  []Timeseries
+	Stats []Statistics
+}
+type Statistics struct {
+	UUID       string
+	Generation uint64
+	Times      []uint64
+	Count      []uint64
+	Min        []float64
+	Mean       []float64
+	Max        []float64
+}
+```
+
 ### Changed Range Query
 
 ```
@@ -89,6 +142,22 @@ target : IN ( start-time, end-time )
 datalimit : LIMIT number
 streamlimit: STREAMLIMIT number
 time-conversion : AS timeunit
+```
+
+Returns
+
+```go
+// PID 2.0.8.8
+type QueryChangedResult struct {
+	Nonce   uint32
+	Changed []ChangedRange
+}
+type ChangedRange struct {
+	UUID       string
+	Generation uint64
+	StartTime  int64
+	EndTime    int64
+}
 ```
 
 `gen{1,2}` are the generations of data as reported by BtrDB; these generations are returned with all data queries. To find the ranges of data that changed between generation X and generation Y (where X < Y), the arguments to "CHANGED" are CHANGED(X,Y)
