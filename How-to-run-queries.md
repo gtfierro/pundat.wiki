@@ -33,7 +33,7 @@ Found Archiver at:
 To query,
 
 ```bash
-$ bwquery query -a scratch.ns/archiver
+$ durandal query -a scratch.ns/archiver
 1474916412047886356 [Info] Connected to BOSSWAVE router version 2.4.14 'Hadron'
 INFO actions.go:105 Sep 28 13:07:03  ▶ Archiver at scratch.ns/archiver last alive at 2016-09-28 13:07:01.355946279 -0700 PDT (2.444193146s ago)
 (bwquery)>select *;
