@@ -133,9 +133,10 @@ type Statistics struct {
 ### Changed Range Query
 
 ```
-query : SELECT CHANGED(<gen1>, <gen2>) DATA <target> <datalimit?> <streamlimit?> <time-conversion?> WHERE <where-clause>
+query : SELECT CHANGED(<gen1>, <gen2>, <resolution>) DATA <target> <datalimit?> <streamlimit?> <time-conversion?> WHERE <where-clause>
 gen1 : number
 gen2 : number
+resolution : number
 target : IN ( start-time, end-time )
        | BEFORE start-time
        | AFTER start-time
@@ -160,7 +161,7 @@ type ChangedRange struct {
 }
 ```
 
-`gen{1,2}` are the generations of data as reported by BtrDB; these generations are returned with all data queries. To find the ranges of data that changed between generation X and generation Y (where X < Y), the arguments to "CHANGED" are CHANGED(X,Y)
+`gen{1,2}` are the generations of data as reported by BtrDB; these generations are returned with all data queries. To find the ranges of data that changed between generation X and generation Y (where X < Y), the arguments to "CHANGED" are CHANGED(X,Y, <resolution>). `resolution` is the minimum size of a returned range in 2<<resolution nanoseconds.
 
 
 ### Parameters 
