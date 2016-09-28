@@ -133,16 +133,10 @@ type Statistics struct {
 ### Changed Range Query
 
 ```
-query : SELECT CHANGED(<gen1>, <gen2>, <resolution>) DATA <target> <datalimit?> <streamlimit?> <time-conversion?> WHERE <where-clause>
+query : SELECT CHANGED(<gen1>, <gen2>, <resolution>) DATA WHERE <where-clause>
 gen1 : number
 gen2 : number
 resolution : number
-target : IN ( start-time, end-time )
-       | BEFORE start-time
-       | AFTER start-time
-datalimit : LIMIT number
-streamlimit: STREAMLIMIT number
-time-conversion : AS timeunit
 ```
 
 Returns
