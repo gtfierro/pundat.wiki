@@ -258,4 +258,4 @@ Tag values should be quoted strings, and tag names should not be quoted. Stateme
 | `and`    | Logical AND of two queries (on either side) | `where-clause and where-clause` | `has Metadata/System and Properties/UnitofTime = "s"` |
 | `or`     | Logical OR of two queries | | |
 | `not`    | Inverts a where clause | `not where-clause` | `not Properties/UnitofMeasure = "volts"` |
-| `matches` | Performs regex search over *all* documents (warning: this can be slow) | `matches "regex"` | `matches ".*RTU.*" |
+| `matches` | Performs regex search over *all* documents (warning: this can be slow) | `matches "regex"` | `matches ".*RTU.*"` |
