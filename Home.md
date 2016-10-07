@@ -24,3 +24,9 @@ The API and language allow for:
 * finding timeseries streams using metadata
 
 [[How to run queries]]
+
+## Punctuated Data Access
+
+PunDat uses BOSSWAVE DOTs to determine access to historical timeseries data
+
+[[How Punctuated Data Access works]]
