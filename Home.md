@@ -29,4 +29,8 @@ The API and language allow for:
 
 PunDat uses BOSSWAVE DOTs to determine access to historical timeseries data
 
-[[How Punctuated Data Access works]]
+- [[How Punctuated Data Access works]]
+
+As of [60c84d50156](https://github.com/gtfierro/PunDat/commit/60c84d501566662dab4ee9a32c5177faca65b3b5), PunDat will mask access to metadata as well. First, an unaltered metadata query is run and the results are buffered locally. Then, for each document in the returned query, PunDat attempts to build a chain from the requesting VK to the URI of the associated document. If the chain exists, the document is permitted to be returned; else if the chain does not exist (note that this only uses existing access DOTs, not archival DOTs), the document is filtered.
+
+This is appropriate for most cases, but isn't fully "correct" as it allows inherited metadata to be queried and seen. Additionally, `distinct` queries do not currently have any DOT protection.
