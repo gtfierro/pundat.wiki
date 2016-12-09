@@ -13,30 +13,30 @@ Results of the query, for a query originating from a VK `3FSemV99-mKc0PSZ-bM_QNO
 
 ## Querying
 
-Durandal comes bundled with a simple interactive query tool as well as a scanner for finding instances of
+`pundat` comes bundled with a simple interactive query tool as well as a scanner for finding instances of
 archivers.
 
 To scan,
 
 ```bash
-$ durandal scan -u gabe.pantry
+$ `pundat` scan gabe.pantry
 1475093317912881408 [Info] Connected to BOSSWAVE router version 2.4.15 'Hadron'
 Found Archiver at:
      URI        -> gabe.pantry
      Last Alive -> 2016-09-16 10:41:40.818797445 -0700 PDT (290h26m57.097961096s ago)
 
 Found Archiver at:
-     URI        -> gabe.pantry/durandal
+     URI        -> gabe.pantry/archiver
      Last Alive -> 2016-09-28 13:08:33.362724668 -0700 PDT (4.554333581s ago)
 ```
 
 To query,
 
 ```bash
-$ durandal query -a scratch.ns/archiver
+$ pundat query -a scratch.ns/archiver
 1474916412047886356 [Info] Connected to BOSSWAVE router version 2.4.14 'Hadron'
 INFO actions.go:105 Sep 28 13:07:03  ▶ Archiver at scratch.ns/archiver last alive at 2016-09-28 13:07:01.355946279 -0700 PDT (2.444193146s ago)
-(bwquery)>select *;
+(pundat)>select *;
 Subscribe to scratch.ns/archiver/s.giles/_/i.archiver/signal/3FSemV99-mKc0PSZ-bM_QNOiU0mbVYUuqwWpiQ38e2k,queries
 Publish to scratch.ns/archiver/s.giles/_/i.archiver/slot/query
 {
