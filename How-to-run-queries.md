@@ -19,7 +19,7 @@ archivers.
 To scan,
 
 ```bash
-$ `pundat` scan gabe.pantry
+$ pundat scan gabe.pantry
 1475093317912881408 [Info] Connected to BOSSWAVE router version 2.4.15 'Hadron'
 Found Archiver at:
      URI        -> gabe.pantry
