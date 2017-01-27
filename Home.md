@@ -1,8 +1,10 @@
-Durandal is a fork of the Giles archiver intended for use with [BOSSWAVE](https://github.com/immesys/bw2)
+Pundat is an archiver intended for use with [BOSSWAVE](https://github.com/immesys/bw2).
+
+Pundat is short for "Punctuated Data Access Archiver"
 
 ## Archiving Data
 
-Durandal is a *subscription-based* archiver, rather than the usual push-based models used by Giles and sMAP. Durandal subscribes to URIs on which data is published through the use of **Archive Requests**. 
+Pundat is a *subscription-based* archiver, rather than the usual push-based models used by Giles and sMAP. Pundat subscribes to URIs on which data is published through the use of **Archive Requests**. 
 
 Archive Requests are special messages that contain instructions on *which* URIs to archive and *how* to archive them (how to interpret their data structs, where metadata comes from, etc). 
 
