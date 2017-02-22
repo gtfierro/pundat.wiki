@@ -9,7 +9,7 @@ This is essentially the same as a sMAP stream. The difference is in how streams 
 
 In BOSSWAVE, drivers simply push their data into the overlay network where anyone with permission can listen to the data. In order to archive data in BOSSWAVE, instead of explicitly instructing a driver to push data to a particular archiver (which would require prior knowledge of an archiver), we instead tell the archiver to listen to URIs on which drivers or services publish data.
 
-Upon startup, Durandal is configured to listen to a set of BOSSWAVE namespaces. On each of these namespaces, Durandal listens for published messages on the `!meta/giles` key (using the subscription `<namespace/*/!meta/giles`). These messages, which take the form of **AR**s or **Archive Requests** (described below) are by convention *persisted* on URIs. ARs are added/removed/inspected using the [`savepoint`](https://github.com/gtfierro/savepoint) tool
+Upon startup, Pundat is configured to listen to a set of BOSSWAVE namespaces. On each of these namespaces, Pundat listens for published messages on the `!meta/giles` key (using the subscription `<namespace/*/!meta/giles`). These messages, which take the form of **AR**s or **Archive Requests** (described below) are by convention *persisted* on URIs. ARs are added/removed/inspected using the `pundat` command-line tool.
 
 ## What's In an **Archive Request**
 
@@ -26,34 +26,29 @@ Upon startup, Durandal is configured to listen to a set of BOSSWAVE namespaces. 
 
 ## How to attach/remove Archive Requests
 
-First, install `savepoint`:
+First, install `pundat`:
 
 ```bash
-$ go get -u github.com/gtfierro/savepoint
-$ savepoint
-NAME:
-   savepoint - Utility for managing Archive Requests
-
+$ go get -u github.com/gtfierro/pundat
+$ go install github.com/gtfierro/pundat
+$ pundat
 USAGE:
-   savepoint [global options] command [command options] [arguments...]
-   
-VERSION:
-   0.0.6
-   
+   pundat [global options] command [command options] [arguments...]
+
 COMMANDS:
-     archive  Request that a given URI be archived
-     addc     Load archive requests from config file
-     rmc      Remove archive requests identified by config file
-     remove   Request that a URI stop being archived (does not delete data)
-     scan     Scan for archive requests
-     help, h  Shows a list of commands or help for one command
+     ...
+     listreq   List all archive requests persisted on the given URI pattern
+     rmreq     Remove archive requests specified by file
+     addreq    Load archive requests from config file
+     nukereq   Remove ALL archive requests attached at the given URI
+     ...
 
 GLOBAL OPTIONS:
    --help, -h     show help
    --version, -v  print the version
 ```
 
-The easiest way to use `savepoint` is to write an `archive.yml` file that contains a high-level description of an Archive Request and can be interpreted by `savepoint` to perform the actual management using the `addc` and `rmc` commands.
+To add/remove archive requests, we use a special YAML file which we will refer to as `archive.yml`. This file contains archive requests and other relevant configuration.
 
 Here is an example `archive.yml` file that contains all of the relevant components. This archive file is for a hypothetical service that publishes data for several sensors on URIs like `scratch.ns/service/s.sensor/<sensorname>/i.board/signal/reading`; we want to extract the "Temperature" and "Occupancy" fields from the published messages for all sensors.
 
@@ -80,13 +75,13 @@ Archive:
 Saving this as `sensor_archive.yml`, we can attach the Archive Requests using 
 
 ```
-$ savepoint addc -c sensor_archive.yml
+$ pundat addreq -c sensor_archive.yml
 ```
 
 and then verify that it was attached by
 
 ```
-$ savepoint scan -u scratch.ns/service/*
+$ savepoint listreq scratch.ns/service/*
 RETRIEVING from scratch.ns/service/*/!meta/giles
 ---------------
 PublishedBy: dgKG0DKVUw40PmpY2UqpBDFWdvKD5-KNyXQun2jQkNs=
@@ -110,9 +105,9 @@ Metadata:
 Inheriting metadata from URI prefixes
 ```
 
-To remove requests, use `rmc` instead of `addc` when specifying the archive YAML file, or just use the `remove` command on a URI to remove all ARs on that URI.
+To remove requests, use `rmreq` instead of `addreq` when specifying the archive YAML file, or just use the `nukereq` command on a URI to remove all ARs on that URI.
 
-**NOTE: currently Durandal only respects removal of ARs on restart**
+**NOTE: currently the archiver only respects removal of ARs on restart**
 
 ### More Advanced Example: Anemometer
 
